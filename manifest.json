@@ -1,15 +1,35 @@
 {
   "manifest_version": 3,
-  "name": "Tempo",
+  "name": "Pomodrop",
   "version": "1.0.0",
-  "description": "Pomodoro qui coupe la musique YouTube à la fin de chaque session de travail, et la relance au suivant.",
-  "permissions": ["alarms", "storage", "scripting", "notifications"],
-  "host_permissions": ["https://www.youtube.com/*", "https://music.youtube.com/*"],
-  "background": { "service_worker": "background.js" },
-  "action": {
-    "default_title": "Tempo",
-    "default_popup": "popup.html",
-    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  "description": "Pomodoro timer that fades out your YouTube music when work time ends, and brings it back for the next session.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
   },
-  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  "action": {
+    "default_title": "Pomodrop",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
 }
