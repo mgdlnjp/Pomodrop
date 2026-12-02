@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="vue" id="minuteur">
+    <nav class="phases" aria-label="Phase">
+      <button data-phase="travail">Travail</button>
+      <button data-phase="pauseCourte">Pause</button>
+      <button data-phase="pauseLongue">Longue</button>
+    </nav>
+
+    <div class="cadran">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="piste" cx="100" cy="100" r="88"/>
+        <circle class="arc" cx="100" cy="100" r="88" pathLength="1000"/>
+      </svg>
+      <div class="centre">
+        <div class="temps" id="temps" role="timer" aria-live="off">25:00</div>
+        <div class="sous" id="sous">Prêt</div>
+      </div>
+    </div>
+
+    <div class="cycles" id="cycles" aria-label="Sessions terminées"></div>
+
+    <div class="commandes">
+      <button class="secondaire" id="reinit" title="Recommencer cette phase" aria-label="Recommencer">↺</button>
+      <button class="principal" id="lecture">Démarrer</button>
+      <button class="secondaire" id="passer" title="Passer à la phase suivante" aria-label="Passer">⏭</button>
+    </div>
+
+    <p class="musique" id="musique"></p>
+
+    <footer>
+      <button class="lien" id="essai">Essai : 10 secondes</button>
+      <button class="lien" id="ouvrirReglages">⚙ Réglages</button>
+    </footer>
+  </div>
+
+  <div class="vue" id="reglages" hidden>
+    <header><button class="lien" id="retour">← Retour</button><h1>Réglages</h1></header>
+    <form id="form">
+      <fieldset>
+        <legend>Durées (minutes)</legend>
+        <label>Travail <input type="number" name="travail" min="1" max="180" step="1"></label>
+        <label>Pause courte <input type="number" name="pauseCourte" min="1" max="60" step="1"></label>
+        <label>Pause longue <input type="number" name="pauseLongue" min="1" max="120" step="1"></label>
+        <label>Longue pause toutes les <span class="combo"><input type="number" name="cyclesAvantLongue" min="2" max="12" step="1"> sessions</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Musique YouTube</legend>
+        <label class="case"><input type="checkbox" name="couperMusique"> Couper la musique à la fin du travail</label>
+        <label class="case"><input type="checkbox" name="relancerMusique"> La relancer au début du travail suivant</label>
+      </fieldset>
+      <fieldset>
+        <legend>Enchaînement</legend>
+        <label class="case"><input type="checkbox" name="pauseAuto"> Lancer la pause automatiquement</label>
+        <label class="case"><input type="checkbox" name="travailAuto"> Lancer le travail suivant automatiquement</label>
+        <label class="case"><input type="checkbox" name="notifications"> Notification à chaque fin de phase</label>
+      </fieldset>
+      <button type="button" class="lien danger" id="toutReinit">Remettre le compteur de sessions à zéro</button>
+    </form>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

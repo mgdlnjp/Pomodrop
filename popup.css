@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light dark;
+  --fond: #fbf8f2; --surface: #fff; --encre: #1a1714; --doux: #6f675d; --trait: #e8e1d5; --survol: #f3ede3;
+  --travail: #d9481f; --pauseCourte: #1f7a4d; --pauseLongue: #2c5d8f; --c: var(--travail);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fond: #1b1917; --surface: #24211e; --encre: #f2ece3; --doux: #a89e91; --trait: #36312b; --survol: #2c2824;
+    --travail: #ff7a4d; --pauseCourte: #5cc48c; --pauseLongue: #7fb0e3; }
+}
+body[data-phase="pauseCourte"] { --c: var(--pauseCourte); }
+body[data-phase="pauseLongue"] { --c: var(--pauseLongue); }
+* { box-sizing: border-box; }
+body { margin: 0; width: 300px; background: var(--fond); color: var(--encre); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.vue { padding: 14px 16px 12px; }
+
+.phases { display: flex; background: var(--survol); border-radius: 10px; padding: 3px; gap: 2px; }
+.phases button { flex: 1; border: 0; background: none; border-radius: 8px; padding: 6px 4px; font-size: 12.5px; font-weight: 600; color: var(--doux); }
+.phases button[aria-pressed="true"] { background: var(--surface); color: var(--c); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.phases button:disabled { cursor: default; }
+
+.cadran { position: relative; width: 196px; height: 196px; margin: 16px auto 8px; }
+.cadran svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.piste { fill: none; stroke: var(--trait); stroke-width: 8; }
+.arc { fill: none; stroke: var(--c); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 0; transition: stroke-dashoffset .3s linear, stroke .3s; }
+.centre { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.temps { font-size: 46px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.sous { color: var(--doux); font-size: 12.5px; margin-top: 2px; }
+
+.cycles { display: flex; justify-content: center; gap: 6px; height: 10px; margin-bottom: 12px; }
+.cycles i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--travail); }
+.cycles i.fait { background: var(--travail); }
+
+.commandes { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.principal { min-width: 132px; border: 0; background: var(--c); color: #fff; border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 15px; transition: transform .1s; }
+.principal:active { transform: scale(.97); }
+.secondaire { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface); font-size: 16px; color: var(--doux); }
+.secondaire:hover { color: var(--encre); border-color: var(--doux); }
+
+.musique { text-align: center; color: var(--doux); font-size: 12px; margin: 12px 0 0; min-height: 16px; }
+.musique b { color: var(--encre); font-weight: 600; }
+
+footer { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--trait); }
+.lien { border: 0; background: none; padding: 2px 0; color: var(--doux); font-size: 12.5px; }
+.lien:hover { color: var(--encre); }
+.danger:hover { color: var(--travail); }
+
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+h1 { font-size: 15px; margin: 0; }
+fieldset { border: 0; border-top: 1px solid var(--trait); margin: 0; padding: 10px 0 8px; display: grid; gap: 8px; }
+legend { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); font-weight: 700; padding: 0 6px 0 0; }
+label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+label.case { justify-content: flex-start; }
+input[type=number] { width: 58px; font: inherit; color: var(--encre); background: var(--surface); border: 1px solid var(--trait); border-radius: 7px; padding: 4px 6px; text-align: right; }
+input[type=checkbox] { accent-color: var(--travail); width: 15px; height: 15px; margin: 0; }
+.combo { display: inline-flex; align-items: center; gap: 6px; color: var(--doux); }
