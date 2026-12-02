@@ -56,3 +56,12 @@ label.case { justify-content: flex-start; }
 input[type=number] { width: 58px; font: inherit; color: var(--encre); background: var(--surface); border: 1px solid var(--trait); border-radius: 7px; padding: 4px 6px; text-align: right; }
 input[type=checkbox] { accent-color: var(--travail); width: 15px; height: 15px; margin: 0; }
 .combo { display: inline-flex; align-items: center; gap: 6px; color: var(--doux); }
+
+.ajuste { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface); color: var(--encre); font-size: 18px; line-height: 1; display: grid; place-items: center; z-index: 1; }
+.ajuste:hover { border-color: var(--c); color: var(--c); }
+.ajuste.moins { left: -22px; } .ajuste.plus { right: -22px; }
+.presets { display: flex; justify-content: center; gap: 6px; margin: 0 0 10px; min-height: 26px; }
+.presets button { border: 1px solid var(--trait); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--doux); }
+.presets button:hover { color: var(--encre); border-color: var(--doux); }
+.presets button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.cadran.modifiable .temps { cursor: ns-resize; }

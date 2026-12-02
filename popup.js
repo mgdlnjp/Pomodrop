@@ -1,5 +1,7 @@
 const $ = (s) => document.querySelector(s);
 const envoyer = (type, extra = {}) => chrome.runtime.sendMessage({ type, ...extra });
+const PRESETS = { travail: [15, 25, 45, 60], pauseCourte: [3, 5, 10], pauseLongue: [15, 20, 30] };
+const MAX = { travail: 180, pauseCourte: 60, pauseLongue: 120 };
 const SOUS = { travail: 'Concentration', pauseCourte: 'Petite pause', pauseLongue: 'Grande pause' };
 let etat = null, reglages = null;
 
@@ -18,8 +20,42 @@ function appliquer({ r, e }) {
   $('#lecture').textContent = e.statut === 'en_cours' ? 'Pause' : e.statut === 'en_pause' ? 'Reprendre' : 'Démarrer';
   const n = r.cyclesAvantLongue, faits = e.cycle % n || (e.cycle && e.phase === 'pauseLongue' ? n : 0);
   $('#cycles').replaceChildren(...Array.from({ length: n }, (_, i) => { const d = document.createElement('i'); if (i < faits) d.className = 'fait'; return d; }));
+  const arrete = e.statut === 'arrete';
+  $('#moins').hidden = $('#plus').hidden = !arrete;
+  $('.cadran').classList.toggle('modifiable', arrete);
+  $('#presets').replaceChildren(...(arrete ? PRESETS[e.phase] : []).map((m) => {
+    const b = document.createElement('button');
+    b.textContent = m + ' min';
+    b.setAttribute('aria-pressed', r[e.phase] === m);
+    b.addEventListener('click', () => fixerDuree(m));
+    return b;
+  }));
   tic();
 }
+
+// Change la durée de la phase affichée (seulement à l'arrêt) ; elle est gardée pour la suite.
+async function fixerDuree(min) {
+  if (!etat || etat.statut !== 'arrete') return;
+  const v = Math.min(MAX[etat.phase], Math.max(1, Math.round(min)));
+  if (v === reglages[etat.phase]) return;
+  reglages[etat.phase] = v; etat.restant = v * 60000; tic(); // affichage immédiat
+  appliquer(await envoyer('reglages', { reglages: { [etat.phase]: v } }));
+}
+$('#moins').addEventListener('click', () => fixerDuree(reglages[etat.phase] - 1));
+$('#plus').addEventListener('click', () => fixerDuree(reglages[etat.phase] + 1));
+// Molette sur le cadran : +/- 1 minute.
+$('.cadran').addEventListener('wheel', (ev) => {
+  if (etat?.statut !== 'arrete') return;
+  ev.preventDefault();
+  fixerDuree(reglages[etat.phase] + (ev.deltaY < 0 ? 1 : -1));
+}, { passive: false });
+// Flèches haut/bas au clavier : +/- 1 minute.
+document.addEventListener('keydown', (ev) => {
+  if ($('#reglages').hidden && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) {
+    ev.preventDefault();
+    fixerDuree(reglages[etat.phase] + (ev.key === 'ArrowUp' ? 1 : -1));
+  }
+});
 
 function tic() {
   if (!etat) return;
